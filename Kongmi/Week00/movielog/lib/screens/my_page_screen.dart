@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../theme/app_colors.dart';
 import '../view_models/auth_view_model.dart';
+import 'about_screen.dart';
 
 const _profileAsset = 'assets/images/profile/profile_movielog.jpg';
 const _stats = [
@@ -25,6 +27,12 @@ class MyPageScreen extends StatelessWidget {
       appBar: AppBar(
         centerTitle: false,
         actions: [
+          IconButton(
+            tooltip: '앱 정보',
+            color: AppColors.violet,
+            icon: const Icon(Icons.info_outline),
+            onPressed: () => context.push(AboutScreen.routePath),
+          ),
           TextButton(
             onPressed: auth.storageCleanupInProgress ? null : auth.logout,
             child: const Text('로그아웃'),
