@@ -50,3 +50,7 @@ app.*.map.json
 
 # TMDB 환경변수
 .env
+
+android/key.properties
+*.jks
+*.keystore
